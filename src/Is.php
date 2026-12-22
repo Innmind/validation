@@ -98,7 +98,7 @@ final class Is
     #[\NoDiscard]
     public static function list(Provider|Constraint|null $each = null): Constraint
     {
-        return Type::array()->list($each);
+        return Type::list($each);
     }
 
     /**
