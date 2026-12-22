@@ -11,6 +11,10 @@
 - Requires `innmind/static-analysis:~2.1`
 - Primitive constraints are now expressed with an enum internally to avoid creating too many objects
 
+### Deprecated
+
+- `Innmind\Validation\Is` as the class name raise a warning since PHP 8.6
+
 ## 3.2.0 - 2026-08-09
 
 ### Changed

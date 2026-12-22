@@ -21,6 +21,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::string() instead
      */
     #[\NoDiscard]
     public static function string(): Provider\Str
@@ -30,6 +31,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::int() instead
      */
     #[\NoDiscard]
     public static function int(): Provider\Integer
@@ -39,6 +41,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::float() instead
      *
      * @return Constraint<mixed, float>
      */
@@ -50,6 +53,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::array() instead
      */
     #[\NoDiscard]
     public static function array(): Provider\Arr
@@ -59,6 +63,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::bool() instead
      *
      * @return Constraint<mixed, bool>
      */
@@ -70,6 +75,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::null() instead
      *
      * @return Constraint<mixed, null>
      */
@@ -81,6 +87,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::list() instead
      *
      * @template E
      *
@@ -96,6 +103,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::shape() instead
      *
      * @param non-empty-string $key
      * @param Provider<*, *>|Constraint<*, *> $constraint
@@ -108,6 +116,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::associativeArray() instead
      * @template K of array-key
      * @template V
      *
@@ -126,6 +135,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::just() instead
      * @template V
      *
      * @param ?non-empty-string $message
@@ -140,6 +150,7 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::value() instead
      * @template V
      *
      * @param V $value
