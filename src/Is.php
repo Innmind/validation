@@ -5,7 +5,6 @@ namespace Innmind\Validation;
 
 use Innmind\Validation\Constraint\Provider;
 use Innmind\Immutable\{
-    Validation,
     Maybe,
     Map,
 };
@@ -22,66 +21,73 @@ final class Is
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::string() instead
      */
     #[\NoDiscard]
     public static function string(): Provider\Str
     {
-        return Constraint::string();
+        return Type::string();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::int() instead
      */
     #[\NoDiscard]
     public static function int(): Provider\Integer
     {
-        return Constraint::int();
+        return Type::int();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::float() instead
      *
      * @return Constraint<mixed, float>
      */
     #[\NoDiscard]
     public static function float(): Constraint
     {
-        return Constraint::float();
+        return Type::float();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::array() instead
      */
     #[\NoDiscard]
     public static function array(): Provider\Arr
     {
-        return Constraint::array();
+        return Type::array();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::bool() instead
      *
      * @return Constraint<mixed, bool>
      */
     #[\NoDiscard]
     public static function bool(): Constraint
     {
-        return Constraint::bool();
+        return Type::bool();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::null() instead
      *
      * @return Constraint<mixed, null>
      */
     #[\NoDiscard]
     public static function null(): Constraint
     {
-        return Constraint::null();
+        return Type::null();
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::list() instead
      *
      * @template E
      *
@@ -92,11 +98,12 @@ final class Is
     #[\NoDiscard]
     public static function list(Provider|Constraint|null $each = null): Constraint
     {
-        return Constraint::array()->list($each);
+        return Type::list($each);
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::shape() instead
      *
      * @param non-empty-string $key
      * @param Provider<*, *>|Constraint<*, *> $constraint
@@ -104,11 +111,12 @@ final class Is
     #[\NoDiscard]
     public static function shape(string $key, Provider|Constraint $constraint): Provider\Arr\Shape
     {
-        return Shape::of($key, $constraint);
+        return Type::shape($key, $constraint);
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::associativeArray() instead
      * @template K of array-key
      * @template V
      *
@@ -122,11 +130,12 @@ final class Is
         Provider|Constraint $key,
         Provider|Constraint $value,
     ): Constraint {
-        return AssociativeArray::of($key, $value);
+        return Type::associativeArray($key, $value);
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::just() instead
      * @template V
      *
      * @param ?non-empty-string $message
@@ -136,17 +145,12 @@ final class Is
     #[\NoDiscard]
     public static function just(?string $message = null): Constraint
     {
-        /** @psalm-suppress MixedArgumentTypeCoercion */
-        return Constraint::of(static fn(Maybe $value) => $value->match(
-            Validation::success(...),
-            static fn() => Validation::fail(Failure::of(
-                $message ?? 'No value was provided',
-            )),
-        ));
+        return Type::just($message);
     }
 
     /**
      * @psalm-pure
+     * @deprecated Use Type::value() instead
      * @template V
      *
      * @param V $value
@@ -157,14 +161,6 @@ final class Is
     #[\NoDiscard]
     public static function value(mixed $value, ?string $message = null): Constraint
     {
-        return Constraint::of(static fn(mixed $in) => match ($in) {
-            $value => Validation::success($value),
-            default => Validation::fail(Failure::of(
-                $message ?? \sprintf(
-                    'Not of expected value of type %s',
-                    \gettype($value),
-                ),
-            )),
-        });
+        return Type::value($value, $message);
     }
 }
