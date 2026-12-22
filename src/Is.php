@@ -5,7 +5,6 @@ namespace Innmind\Validation;
 
 use Innmind\Validation\Constraint\Provider;
 use Innmind\Immutable\{
-    Validation,
     Maybe,
     Map,
 };
@@ -26,7 +25,7 @@ final class Is
     #[\NoDiscard]
     public static function string(): Provider\Str
     {
-        return Constraint::string();
+        return Type::string();
     }
 
     /**
@@ -35,7 +34,7 @@ final class Is
     #[\NoDiscard]
     public static function int(): Provider\Integer
     {
-        return Constraint::int();
+        return Type::int();
     }
 
     /**
@@ -46,7 +45,7 @@ final class Is
     #[\NoDiscard]
     public static function float(): Constraint
     {
-        return Constraint::float();
+        return Type::float();
     }
 
     /**
@@ -55,7 +54,7 @@ final class Is
     #[\NoDiscard]
     public static function array(): Provider\Arr
     {
-        return Constraint::array();
+        return Type::array();
     }
 
     /**
@@ -66,7 +65,7 @@ final class Is
     #[\NoDiscard]
     public static function bool(): Constraint
     {
-        return Constraint::bool();
+        return Type::bool();
     }
 
     /**
@@ -77,7 +76,7 @@ final class Is
     #[\NoDiscard]
     public static function null(): Constraint
     {
-        return Constraint::null();
+        return Type::null();
     }
 
     /**
@@ -92,7 +91,7 @@ final class Is
     #[\NoDiscard]
     public static function list(Provider|Constraint|null $each = null): Constraint
     {
-        return Constraint::array()->list($each);
+        return Type::array()->list($each);
     }
 
     /**
@@ -104,7 +103,7 @@ final class Is
     #[\NoDiscard]
     public static function shape(string $key, Provider|Constraint $constraint): Provider\Arr\Shape
     {
-        return Shape::of($key, $constraint);
+        return Type::shape($key, $constraint);
     }
 
     /**
@@ -122,7 +121,7 @@ final class Is
         Provider|Constraint $key,
         Provider|Constraint $value,
     ): Constraint {
-        return AssociativeArray::of($key, $value);
+        return Type::associativeArray($key, $value);
     }
 
     /**
@@ -136,13 +135,7 @@ final class Is
     #[\NoDiscard]
     public static function just(?string $message = null): Constraint
     {
-        /** @psalm-suppress MixedArgumentTypeCoercion */
-        return Constraint::of(static fn(Maybe $value) => $value->match(
-            Validation::success(...),
-            static fn() => Validation::fail(Failure::of(
-                $message ?? 'No value was provided',
-            )),
-        ));
+        return Type::just($message);
     }
 
     /**
@@ -157,14 +150,6 @@ final class Is
     #[\NoDiscard]
     public static function value(mixed $value, ?string $message = null): Constraint
     {
-        return Constraint::of(static fn(mixed $in) => match ($in) {
-            $value => Validation::success($value),
-            default => Validation::fail(Failure::of(
-                $message ?? \sprintf(
-                    'Not of expected value of type %s',
-                    \gettype($value),
-                ),
-            )),
-        });
+        return Type::value($value, $message);
     }
 }

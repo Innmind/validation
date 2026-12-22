@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `Innmind\Validation\Type` as a replacement to `Is`
+
 ### Changed
 
 - Requires `innmind/static-analysis:~2.1`
