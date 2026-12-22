@@ -22,7 +22,7 @@ final class Objet implements Provider
     use Like;
 
     /**
-     * @param pure-Closure(Implementation): Constraint $build
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
      */
     private function __construct(
         private \Closure $build,
@@ -33,7 +33,7 @@ final class Objet implements Provider
      * @internal
      * @psalm-pure
      *
-     * @param pure-Closure(Implementation): Constraint $build
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
      */
     #[\NoDiscard]
     public static function of(\Closure $build): self

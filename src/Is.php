@@ -12,6 +12,7 @@ use Innmind\Immutable\{
 
 /**
  * @psalm-immutable
+ * @psalm-suppress ReservedWord
  */
 final class Is
 {
@@ -98,6 +99,7 @@ final class Is
      * @psalm-pure
      *
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *> $constraint
      */
     #[\NoDiscard]
     public static function shape(string $key, Provider|Constraint $constraint): Provider\Arr\Shape

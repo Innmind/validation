@@ -33,6 +33,7 @@ final class AssociativeArray implements Implementation
     #[\Override]
     public function __invoke(mixed $value): Validation
     {
+        /** @var Validation<Failure, Map<K, V>> */
         return Primitive::array()($value)->flatMap($this->validate(...));
     }
 
