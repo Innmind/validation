@@ -26,8 +26,8 @@ final class Arr implements Provider
     use Like;
 
     /**
-     * @param pure-Closure(Implementation): Constraint $build
-     * @param pure-Closure(Constraint|Provider): Implementation $extract
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
+     * @param pure-Closure(Constraint<*, *>|Provider<*, *>): Implementation<*, *> $extract
      */
     private function __construct(
         private \Closure $build,
@@ -39,8 +39,8 @@ final class Arr implements Provider
      * @internal
      * @psalm-pure
      *
-     * @param pure-Closure(Implementation): Constraint $build
-     * @param pure-Closure(Constraint|Provider): Implementation $extract
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
+     * @param pure-Closure(Constraint<*, *>|Provider<*, *>): Implementation<*, *> $extract
      */
     #[\NoDiscard]
     public static function of(\Closure $build, \Closure $extract): self
@@ -97,7 +97,7 @@ final class Arr implements Provider
         Constraint|Provider $value,
     ): Constraint {
         /**
-         * @psalm-suppress MixedArgumentTypeCoercion
+         * @psalm-suppress ArgumentTypeCoercion
          * @var Constraint<mixed, Map<K, V>>
          */
         return ($this->build)(AssociativeArray::of(
@@ -125,6 +125,7 @@ final class Arr implements Provider
 
     /**
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *> $constraint
      */
     #[\NoDiscard]
     public function shape(string $key, Provider|Constraint $constraint): Arr\Shape

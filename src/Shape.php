@@ -21,6 +21,7 @@ final class Shape
      * @psalm-pure
      *
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *> $constraint
      */
     #[\NoDiscard]
     public static function of(string $key, Provider|Constraint $constraint): Arr\Shape

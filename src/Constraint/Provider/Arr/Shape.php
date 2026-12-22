@@ -20,7 +20,7 @@ final class Shape implements Provider
     use Like;
 
     /**
-     * @param pure-Closure(Implementation): Constraint $build
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
      * @param non-empty-array<non-empty-string, Constraint<mixed, mixed>> $constraints
      * @param list<non-empty-string> $optional
      * @param array<non-empty-string, mixed> $defaults
@@ -54,8 +54,9 @@ final class Shape implements Provider
      * @internal
      * @psalm-pure
      *
-     * @param pure-Closure(Implementation): Constraint $build
+     * @param pure-Closure(Implementation<*, *>): Constraint<*, *> $build
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *> $constraint
      */
     #[\NoDiscard]
     public static function of(
@@ -79,6 +80,7 @@ final class Shape implements Provider
 
     /**
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *> $constraint
      */
     #[\NoDiscard]
     public function with(string $key, Provider|Constraint $constraint): self
@@ -102,6 +104,7 @@ final class Shape implements Provider
 
     /**
      * @param non-empty-string $key
+     * @param Provider<*, *>|Constraint<*, *>|null $constraint
      */
     #[\NoDiscard]
     public function optional(string $key, Provider|Constraint|null $constraint = null): self
