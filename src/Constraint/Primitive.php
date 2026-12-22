@@ -13,17 +13,16 @@ use Innmind\Immutable\Validation;
  * @implements Implementation<T, U>
  * @psalm-immutable
  */
-final class Primitive implements Implementation
+enum Primitive implements Implementation
 {
-    /**
-     * @param pure-Closure(T): bool $assert
-     * @param non-empty-string $type
-     */
-    private function __construct(
-        private \Closure $assert,
-        private string $type,
-    ) {
-    }
+    case string;
+    case int;
+    case float;
+    case array;
+    case bool;
+    case null;
+    case list;
+    case object;
 
     /**
      * @param T $value
@@ -33,11 +32,23 @@ final class Primitive implements Implementation
     #[\Override]
     public function __invoke(mixed $value): Validation
     {
+        /** @psalm-suppress MixedArgumentTypeCoercion */
+        $result = match ($this) {
+            self::string => \is_string($value),
+            self::int => \is_int($value),
+            self::float => \is_float($value),
+            self::array => \is_array($value),
+            self::bool => \is_bool($value),
+            self::null => \is_null($value),
+            self::list => \array_is_list($value),
+            self::object => \is_object($value),
+        };
+
         /** @var Validation<Failure, U> */
-        return match (($this->assert)($value)) {
+        return match ($result) {
             true => Validation::success($value),
             false => Validation::fail(Failure::of(
-                "Value is not of type {$this->type}",
+                "Value is not of type {$this->name}",
             )),
         };
     }
@@ -51,7 +62,7 @@ final class Primitive implements Implementation
     public static function string(): self
     {
         /** @var self<mixed, string> */
-        return new self(\is_string(...), 'string');
+        return self::string;
     }
 
     /**
@@ -63,7 +74,7 @@ final class Primitive implements Implementation
     public static function int(): self
     {
         /** @var self<mixed, int> */
-        return new self(\is_int(...), 'int');
+        return self::int;
     }
 
     /**
@@ -75,7 +86,7 @@ final class Primitive implements Implementation
     public static function float(): self
     {
         /** @var self<mixed, float> */
-        return new self(\is_float(...), 'float');
+        return self::float;
     }
 
     /**
@@ -87,7 +98,7 @@ final class Primitive implements Implementation
     public static function array(): self
     {
         /** @var self<mixed, array> */
-        return new self(\is_array(...), 'array');
+        return self::array;
     }
 
     /**
@@ -99,7 +110,7 @@ final class Primitive implements Implementation
     public static function bool(): self
     {
         /** @var self<mixed, bool> */
-        return new self(\is_bool(...), 'bool');
+        return self::bool;
     }
 
     /**
@@ -111,7 +122,7 @@ final class Primitive implements Implementation
     public static function null(): self
     {
         /** @var self<mixed, null> */
-        return new self(\is_null(...), 'null');
+        return self::null;
     }
 
     /**
@@ -123,7 +134,7 @@ final class Primitive implements Implementation
     public static function list(): Implementation
     {
         /** @var self<array, list<mixed>> */
-        return new self(\array_is_list(...), 'list');
+        return self::list;
     }
 
     /**
@@ -135,6 +146,6 @@ final class Primitive implements Implementation
     public static function object(): self
     {
         /** @var self<mixed, object> */
-        return new self(\is_object(...), 'object');
+        return self::object;
     }
 }
